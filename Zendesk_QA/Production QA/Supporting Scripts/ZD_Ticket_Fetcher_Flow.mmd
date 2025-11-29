@@ -1,0 +1,97 @@
+```mermaid
+flowchart TD
+    %% Main Flow
+    Start([Start]) --> LoadEnv[Load Environment Variables]
+    LoadEnv --> ConfigLog[Configure Logging]
+    ConfigLog --> CreateDirs[Create Directories]
+    CreateDirs --> ModeSelect{Select Mode}
+    
+    %% Single Ticket Mode
+    ModeSelect -->|Mode 1| SingleMode[Single Ticket Mode]
+    SingleMode --> PromptID[Prompt for Ticket ID]
+    PromptID --> ValidateID{Valid ID?}
+    ValidateID -->|No| PromptID
+    ValidateID -->|Yes| FetchSingle[Fetch Ticket Data]
+    
+    %% Multiple Tickets Mode
+    ModeSelect -->|Mode 2| MultiMode[Multiple Tickets Mode]
+    MultiMode --> LoadCSV[Load CSV File]
+    LoadCSV --> ProcessCSV[Process CSV Tickets]
+    
+    %% Data Fetching Process
+    FetchSingle --> FetchData[Fetch Data from Zendesk]
+    FetchData --> GetBasic[Get Basic Ticket Info]
+    GetBasic --> GetMetrics[Get Ticket Metrics]
+    GetMetrics --> GetComments[Get Main Comments]
+    GetComments --> GetSideConv[Get Side Conversations]
+    
+    %% Data Processing
+    GetSideConv --> ProcessData[Process & Clean Data]
+    ProcessData --> ExtractFields[Extract Custom Fields]
+    ExtractFields --> SanitizeData[Sanitize Sensitive Info]
+    SanitizeData --> CleanContent[Clean Conversation Content]
+    
+    %% Single Mode Save & Continue
+    CleanContent --> SaveSingle[Save to JSON]
+    SaveSingle --> Another{Another Ticket?}
+    Another -->|Yes| PromptID
+    Another -->|No| EndSingle([End Single Mode])
+    
+    %% Multiple Mode Processing
+    ProcessCSV --> ForEachTicket[For Each Ticket ID]
+    ForEachTicket --> FetchMulti[Fetch Ticket Data]
+    FetchMulti --> ProcessMulti[Process & Clean Data]
+    ProcessMulti --> AddToAgg[Add to Aggregated List]
+    AddToAgg --> MoreTickets{More Tickets?}
+    MoreTickets -->|Yes| ForEachTicket
+    MoreTickets -->|No| SaveMulti[Save All to JSON]
+    SaveMulti --> EndMulti([End Multiple Mode])
+    
+    %% Custom Fields Processing
+    ExtractFields --> ServiceLevel[Service Level]
+    ExtractFields --> RSLAStatus[RSLA Status]
+    ExtractFields --> Category[Category]
+    ExtractFields --> RequestType[Request Type]
+    
+    %% Security Features
+    SanitizeData --> RedactSensitive[Redact Sensitive Info]
+    RedactSensitive --> RemovePII[Remove PII]
+    RemovePII --> CleanMarketing[Clean Marketing Content]
+    CleanMarketing --> SanitizeURLs[Sanitize URLs]
+    SanitizeURLs --> MaskTokens[Mask Auth Tokens]
+    
+    %% Error Handling
+    FetchData --> ErrorCheck{API Error?}
+    ErrorCheck -->|Yes| Retry{Retry?}
+    Retry -->|Yes| FetchData
+    Retry -->|No| LogError[Log Error]
+    ErrorCheck -->|No| GetBasic
+    
+    %% Final Output Structure
+    subgraph OutputStructure[JSON Output Structure]
+        TicketMeta[Ticket Metadata]
+        MetricsData[Metrics Data]
+        ConvData[Conversation Data]
+        
+        TicketMeta --> ID[ID, Subject]
+        TicketMeta --> Status[Status, Priority]
+        TicketMeta --> Dates[Created/Updated]
+        TicketMeta --> CustomFields[Custom Fields]
+        
+        MetricsData --> ResTime[Resolution Time]
+        MetricsData --> ReplyTime[First Reply Time]
+        
+        ConvData --> MainComments[Main Comments]
+        ConvData --> SideConv[Side Conversations]
+    end
+    
+    %% Styling
+    classDef process fill:#f9f,stroke:#333,stroke-width:2px
+    classDef decision fill:#bbf,stroke:#333,stroke-width:2px
+    classDef start fill:#9f9,stroke:#333,stroke-width:2px
+    classDef end fill:#f99,stroke:#333,stroke-width:2px
+    
+    class Start,EndSingle,EndMulti start
+    class ModeSelect,ValidateID,Another,MoreTickets,ErrorCheck,Retry decision
+    class LoadEnv,ConfigLog,CreateDirs,PromptID,FetchData,ProcessData,SanitizeData,CleanContent process
+``` 

@@ -1,0 +1,27 @@
+{
+  "name": "IntelliTicket powered by Gemini",
+  "author": {
+    "name": "your_name_here",
+    "email": "your_email@email.com"
+  },
+  "defaultLocale": "en",
+  "private": true,
+  "version": "1.0.0",
+  "frameworkVersion": "2.0",
+  "domainWhitelist": ["api.openai.com", "generativelanguage.googleapis.com"],
+  "parameters": [
+    {
+      "name": "geminiApiToken",
+      "type": "text",
+      "secure": true
+    }
+  ],
+  "location": {
+    "support": {
+      "ticket_sidebar": {
+        "url": "assets/iframe.html",
+        "flexible": true
+      }
+    }
+  }
+}

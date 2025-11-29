@@ -1,0 +1,13 @@
+{
+  "app": {
+    "name": "Ticket Summarizer",
+    "short_description": "Use Google Gemini to summarize Support tickets.",
+    "long_description": "Use Google Gemini to summarize Support tickets.",
+    "installation_instructions": "Add your Gemini API key and click install.",
+    "parameters": {
+      "geminiApiToken" : {
+        "label": "Gemini API key"
+        }
+      }
+    }
+  }

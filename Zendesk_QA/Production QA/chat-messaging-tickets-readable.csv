@@ -1,0 +1,5 @@
+Object ID,Ticket ID,First Reply Time (s),First Reply Time BH (s),Requester Wait Time (s),Requester Wait Time BH (s),Agent Wait Time (s),Agent Wait Time BH (s),Assignment to First Reply (s),Assignment to First Reply BH (s),Handle Time (s),Handle Time BH (s),First Offer Time (s),First Offer Time BH (s),First Assignment Time (s),First Assignment Time BH (s),Agent Messages,Agent Replies,Requester Messages,Requester Replies,Offers,Offers Before First Accept,Accepts,Queue Entries,Wait Status Changed,Created Outside Business Hours
+01JQ11PF93JHVYGAMZXZW23X9S,88626,6809,0,838,0,,,5719,0,4268,0,,,1090,0,2,1,3,0,0,,0,1,true,true
+01JP5YNEWYB4S4J1V5N7D1PR42,88250,18972,18972,,,,,,,,,,,18972,18972,1,0,0,0,0,,0,1,true,false
+01JRXFAT9YR0A30VMV4CVGSRGD,89431,4898,4898,,,,,,,,,,,450487,289317,2,0,0,0,0,,0,2,true,false
+01JSCQGWGKCSV5ZZVCQ9PPCV09,89582,4859,4859,10678,10678,4013,4013,,,,,,,2,1,1,1,0,,0,2,true,false 

@@ -1,0 +1,27 @@
+{
+  "name": "IntelliTicket powered by GPT 4.0 Turbo",
+  "author": {
+    "name": "your_name_here",
+    "email": "email@your_email_here.com"
+  },
+  "defaultLocale": "en",
+  "private": true,
+  "version": "1.0.0",
+  "frameworkVersion": "2.0",
+  "domainWhitelist": ["api.openai.com"],
+  "parameters": [
+    {
+      "name": "openAiApiToken",
+      "type": "text",
+      "secure": true
+    }
+  ],
+  "location": {
+    "support": {
+      "ticket_sidebar": {
+        "url": "assets/iframe.html",
+        "flexible": true
+      }
+    }
+  }
+}
